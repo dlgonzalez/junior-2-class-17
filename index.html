@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junior 2 · Class 17 · Christmas Party Game Show</title>
+<meta name="claude:search" content="Christmas party game show page for a last English class with children aged 10 to 12 at A2 level, made to project on a TV. Teams compete on a live scoreboard in games like guess the Christmas movie from clues, mystery gift boxes, emoji zoom-in, word unscramble, listen and choose, true or false, charades with selectable characters and Pictionary. Ends with Christmas wishes, student awards and a goodbye message.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf6ee;--ink:#1d2b24;--muted:#5d6b63;--red:#d62828;--red2:#9e1b1b;--green:#1b7f4b;--green2:#0f5132;--gold:#f2b705;--night:#0e3b2c}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+body{font:17px/1.55 'Nunito',sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+button,input,select{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,.fr{font-family:'Fredoka',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<style>
+.snowbox{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-12px;color:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(120vh) translateX(40px) rotate(360deg)}}
+header{background:linear-gradient(135deg,#0e3b2c,#1b7f4b 60%,#9e1b1b);color:#fff;padding:34px 24px 28px;position:relative;overflow:hidden}
+.hin{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.badge{font-size:14px;font-weight:800;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.15)}
+.badge.r{background:var(--red)}.badge.g{background:var(--gold);color:#3a2a00}
+header h1{font-size:clamp(36px,6.5vw,60px);line-height:1.05;cursor:pointer}
+header h1 span{color:#ffd84d}
+.plan{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.plan span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:6px 12px;font-size:15px;font-weight:700}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+.gcard{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px 20px}
+.gcard h4{font:600 20px 'Fredoka',sans-serif;color:#ffd84d;margin-bottom:8px}
+.gcard li{list-style:none;padding:3px 0 3px 26px;position:relative;font-size:16.5px;color:rgba(255,255,255,.92)}
+.gcard li::before{content:'✔';position:absolute;left:0;color:#86efac;font-weight:800}
+</style>
+<header>
+  <div class="snowbox" id="snow1"></div>
+  <div class="hin">
+    <div class="badges"><span class="badge r">Junior 2</span><span class="badge">Class 17</span><span class="badge g">🎉 Last class!</span></div>
+    <h1 id="title">Christmas Party<br><span>Game Show! 🎄</span></h1>
+    <div class="plan"><span>🎬 Guess the Movie</span><span>🎁 Mystery Gifts</span><span>🔍 Zoom In</span><span>🔤 Unscramble</span><span>👂 Listen</span><span>✅ True or False</span><span>🎭 Charades</span><span>✏️ Pictionary</span><span>🖍️ Picture Dictation</span><span>🌟 Goodbye</span></div>
+    <div class="goals">
+      <div class="gcard">
+        <h4>🎯 Class objectives</h4>
+        <ul>
+          <li>Review the vocabulary and grammar of Junior 2 through games</li>
+          <li>Understand descriptions and short spoken sentences</li>
+          <li>Describe pictures with <i>there is / there are</i>, colors and prepositions of place</li>
+          <li>Talk about actions with the present continuous (<i>Santa is dancing</i>)</li>
+          <li>Work in teams and use English to communicate the whole class</li>
+        </ul>
+      </div>
+      <div class="gcard">
+        <h4>🙋 Today I can…</h4>
+        <ul>
+          <li>…guess a movie, a word or an object from clues in English</li>
+          <li>…give and follow instructions to draw a picture</li>
+          <li>…say what someone is doing right now</li>
+          <li>…talk about my Christmas wishes and plans</li>
+          <li>…celebrate everything I learned this year! 🎉</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SCOREBOARD + TABS -->
+<style>
+main{max-width:1180px;margin:0 auto;padding:22px 16px 40px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.team{background:#fff;border:3px solid var(--c);border-radius:18px;padding:10px;text-align:center;box-shadow:0 4px 0 var(--c)}
+.team input{width:100%;border:none;text-align:center;font:700 18px 'Fredoka',sans-serif;color:var(--c);background:transparent;padding:2px}
+.pts{font:700 44px/1.1 'Fredoka',sans-serif;transition:transform .2s}
+.pts.bump{transform:scale(1.3)}
+.adj{display:flex;gap:6px;justify-content:center}
+.adj button{border:none;border-radius:10px;padding:6px 12px;font-weight:800;background:#f1f1f1;min-height:40px}
+.sctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;font-weight:700;color:var(--muted);font-size:15px}
+.sctl button{border:2px solid #ddd;background:#fff;border-radius:10px;padding:6px 12px;font-weight:800;min-height:40px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;position:sticky;top:0;z-index:20;background:var(--bg)}
+.tabs button{flex:none;border:3px solid #e1d9cc;background:#fff;border-radius:14px;padding:10px 14px;font:600 17px 'Fredoka',sans-serif;min-height:48px}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.panel{display:none;background:#fff;border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 30px rgba(0,0,0,.07)}
+.panel.on{display:block}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ph h2{font-size:clamp(28px,4vw,38px)}
+.how{color:var(--muted);font-size:17px;margin-bottom:18px;max-width:900px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;padding:12px 22px;font:600 19px 'Fredoka',sans-serif;color:#fff;background:var(--green);box-shadow:0 5px 0 var(--green2);min-height:52px;transition:transform .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--green2)}
+.btn.red{background:var(--red);box-shadow:0 5px 0 var(--red2)}
+.btn.gold{background:var(--gold);color:#3a2a00;box-shadow:0 5px 0 #a87f00}
+.btn.ghost{background:#efeae1;color:var(--ink);box-shadow:0 5px 0 #d6cdbd}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.count{font-weight:800;color:var(--muted)}
+.award{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;font-weight:700;color:var(--muted)}
+.award button{border:3px solid var(--c);background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;min-height:44px}
+.award button:disabled{background:var(--c);color:#fff}
+.fb{border-radius:14px;padding:14px 18px;font-size:19px;margin-top:12px;font-weight:700}
+.ok{background:#dcfce7;color:#14532d;border:2px solid #86efac}
+.no{background:#fee2e2;color:#7f1d1d;border:2px solid #fecaca}
+.info{background:#fff7d6;color:#5c4400;border:2px solid #fde68a}
+.big{font:700 clamp(30px,5vw,54px)/1.15 'Fredoka',sans-serif;text-align:center}
+.stage{background:linear-gradient(160deg,#0e3b2c,#14563f);color:#fff;border-radius:20px;padding:clamp(20px,4vw,40px);text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden}
+.timer{font:700 44px 'Fredoka',sans-serif;background:#fff;color:var(--ink);border-radius:16px;padding:4px 18px;min-width:120px;text-align:center;border:3px solid #e1d9cc}
+.timer.end{color:#fff;background:var(--red);border-color:var(--red)}
+</style>
+<main>
+  <div class="score" id="score"></div>
+  <div class="sctl"><span>Teams:</span><button id="tMinus">− team</button><button id="tPlus">+ team</button><button id="tReset">Reset scores</button></div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="movie" class="on">🎬 Guess the Movie</button>
+    <button data-tab="gift">🎁 Mystery Gifts</button>
+    <button data-tab="zoom">🔍 Zoom In</button>
+    <button data-tab="scr">🔤 Unscramble</button>
+    <button data-tab="lis">👂 Listen &amp; Choose</button>
+    <button data-tab="tf">✅ True or False</button>
+    <button data-tab="cha">🎭 Charades</button>
+    <button data-tab="pic">✏️ Pictionary</button>
+    <button data-tab="pd">🖍️ Picture Dictation</button>
+    <button data-tab="bye">🌟 Goodbye</button>
+  </nav>
+
+  <!-- MOVIES -->
+  <style>
+  .clues{display:flex;flex-direction:column;gap:10px;width:100%;max-width:860px}
+  .clue{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 18px;font-size:clamp(20px,2.6vw,27px);font-weight:700;text-align:left}
+  .clue small{display:block;font-size:14px;color:#ffd84d;font-weight:800}
+  .clue.hid{opacity:.35;font-style:italic}
+  .answer{font:700 clamp(32px,5vw,52px) 'Fredoka',sans-serif;color:#ffd84d}
+  </style>
+  <section class="panel on" id="p-movie">
+    <div class="ph"><h2>🎬 Guess the Christmas Movie</h2></div>
+    <p class="how">Read the clues one by one. Teams raise their hand to guess. Guess after <b>clue 1 = 300 points</b>, clue 2 = 200, clue 3 = 100. A wrong guess? Your team waits for the next clue!</p>
+    <div class="stage"><div class="clues" id="mClues"></div><div id="mAns"></div></div>
+    <div class="row">
+      <button class="btn gold" id="mClue">💡 Next clue</button>
+      <button class="btn red" id="mShow">🎬 Show the movie</button>
+      <button class="btn ghost" id="mNext">Next movie →</button>
+      <span class="count" id="mCount"></span>
+    </div>
+    <div class="award" id="mAward"></div>
+  </section>
+
+  <!-- MYSTERY GIFTS -->
+  <style>
+  .gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .gbox{border:none;border-radius:16px;font:700 clamp(26px,4vw,40px) 'Fredoka',sans-serif;color:#fff;min-height:96px;box-shadow:0 5px 0 rgba(0,0,0,.25);position:relative}
+  .gbox:nth-child(4n+1){background:var(--red)}.gbox:nth-child(4n+2){background:var(--green)}.gbox:nth-child(4n+3){background:#2563eb}.gbox:nth-child(4n){background:#9333ea}
+  .gbox span{position:absolute;top:6px;left:10px;font-size:15px;opacity:.8}
+  .gbox.used{background:#e5e7eb!important;color:#9ca3af;box-shadow:none}
+  .modal{position:fixed;inset:0;background:rgba(10,30,22,.8);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+  .modal.on{display:flex}
+  .mbox{background:#fff;border-radius:24px;max-width:760px;width:100%;padding:30px;text-align:center;max-height:92vh;overflow:auto;border-top:10px solid var(--red)}
+  .mtype{font:600 20px 'Fredoka',sans-serif;color:var(--red)}
+  .mq{font:700 clamp(26px,4vw,40px)/1.2 'Fredoka',sans-serif;margin:12px 0 18px}
+  .mbox .award,.mbox .row{justify-content:center}
+  </style>
+  <section class="panel" id="p-gift">
+    <div class="ph"><h2>🎁 Mystery Gift Boxes</h2></div>
+    <p class="how">Teams take turns opening a box. Inside there's a <b>question</b>, a <b>challenge</b> or a <b>surprise</b>! 🎉</p>
+    <div class="gifts" id="gifts"></div>
+    <div class="row"><button class="btn ghost" id="gReset">↺ Reset boxes</button></div>
+  </section>
+
+  <!-- ZOOM -->
+  <style>
+  .zwin{width:min(420px,80vw);aspect-ratio:1;background:#fff;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:6px solid #ffd84d}
+  .zemo{font-size:min(300px,58vw);line-height:1;transition:transform 18s linear}
+  .zbar{width:min(420px,80vw);height:14px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden}
+  .zbar i{display:block;height:100%;background:#ffd84d;width:100%}
+  </style>
+  <section class="panel" id="p-zoom">
+    <div class="ph"><h2>🔍 Zoom In</h2></div>
+    <p class="how">A Christmas picture is VERY close. It gets smaller and smaller… Press <b>Stop</b> when a team shouts the answer in English. Faster = more points!</p>
+    <div class="stage"><div class="zwin"><div class="zemo" id="zEmo">❓</div></div><div class="zbar"><i id="zBar"></i></div><div class="answer" id="zAns"></div></div>
+    <div class="row">
+      <button class="btn" id="zGo">▶ Start</button>
+      <button class="btn red" id="zStop">✋ Stop!</button>
+      <button class="btn ghost" id="zShow">👀 Show answer</button>
+      <span class="count" id="zPts"></span>
+    </div>
+    <div class="award" id="zAward"></div>
+  </section>
+
+  <!-- UNSCRAMBLE -->
+  <style>
+  .tiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .tile{width:clamp(44px,7vw,70px);aspect-ratio:1;background:#ffd84d;color:var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 clamp(24px,4vw,40px) 'Fredoka',sans-serif;box-shadow:0 5px 0 #a87f00}
+  .tile.ans{background:#fff;box-shadow:0 5px 0 #b7c9bf}
+  </style>
+  <section class="panel" id="p-scr">
+    <div class="ph"><h2>🔤 Unscramble the Word</h2></div>
+    <p class="how">Put the letters in order! Teams write the word on paper. You have 30 seconds. Correct = 100 points.</p>
+    <div class="stage"><div class="tiles" id="sTiles"></div><div id="sHint" class="big" style="font-size:64px"></div><div class="tiles" id="sAns"></div></div>
+    <div class="row">
+      <div class="timer" id="sTimer">0:30</div>
+      <button class="btn" id="sGo">▶ Timer</button>
+      <button class="btn gold" id="sHintB">💡 Picture hint</button>
+      <button class="btn red" id="sShow">✅ Answer</button>
+      <button class="btn ghost" id="sNext">Next word →</button>
+      <span class="count" id="sCount"></span>
+    </div>
+    <div class="award" data-pts="100"></div>
+  </section>
+
+  <!-- LISTEN -->
+  <style>
+  .lopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:820px}
+  .lopt{background:#fff;border:5px solid transparent;border-radius:20px;font-size:clamp(44px,8vw,84px);padding:16px 6px;line-height:1.2;position:relative}
+  .lopt b{position:absolute;top:6px;left:12px;font:700 22px 'Fredoka',sans-serif;color:var(--muted)}
+  .lopt.right{border-color:#22c55e;background:#dcfce7}.lopt.wrong{opacity:.35}
+  .vbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:15px;color:var(--muted)}
+  .vbar select{border-radius:10px;padding:8px;min-height:44px;flex:1 1 220px;max-width:420px}
+  </style>
+  <section class="panel" id="p-lis">
+    <div class="ph"><h2>👂 Listen &amp; Choose</h2></div>
+    <p class="how">Listen to the sentence. Which picture is it: <b>A, B or C</b>? Teams show their answer with their fingers (1, 2 or 3). Correct = 100 points.</p>
+    <div class="stage"><div class="lopts" id="lOpts"></div><div class="answer" id="lAns" style="font-size:clamp(24px,3.5vw,36px)"></div></div>
+    <div class="row">
+      <button class="btn gold" id="lPlay">🔊 Listen</button>
+      <button class="btn ghost" id="lSlow">🐢 Slow</button>
+      <button class="btn red" id="lShow">✅ Answer</button>
+      <button class="btn ghost" id="lNext">Next →</button>
+      <span class="count" id="lCount"></span>
+    </div>
+    <div class="vbar">🎙️ Voice: <select id="voice"></select> <span>⭐ = most natural. Best in Microsoft Edge or Chrome.</span></div>
+    <div class="award" data-pts="100"></div>
+  </section>
+
+  <!-- TRUE FALSE -->
+  <style>
+  .tfv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:16px}
+  .vr{display:flex;gap:6px;align-items:center;border:3px solid var(--c);border-radius:14px;padding:8px 10px;background:#fff}
+  .vr b{flex:1;color:var(--c);font-family:'Fredoka',sans-serif}
+  .vr button{border:2px solid #ddd;background:#fff;border-radius:10px;padding:6px 12px;font-weight:800;min-height:42px}
+  .vr button.sel{background:var(--c);border-color:var(--c);color:#fff}
+  </style>
+  <section class="panel" id="p-tf">
+    <div class="ph"><h2>✅ True or False?</h2></div>
+    <p class="how">Read the sentence. Each team chooses TRUE or FALSE. Press <b>Reveal</b>: correct teams get 100 points automatically!</p>
+    <div class="stage"><div class="big" id="tfQ"></div><div id="tfA"></div></div>
+    <div class="tfv" id="tfV"></div>
+    <div class="row"><button class="btn red" id="tfRev">🎁 Reveal</button><button class="btn ghost" id="tfNext">Next →</button><span class="count" id="tfCount"></span></div>
+  </section>
+
+  <!-- CHARADES -->
+  <style>
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{border:3px solid #e1d9cc;background:#fff;border-radius:30px;padding:6px 14px;font-weight:800;min-height:44px}
+  .chip.on{border-color:var(--green);background:#e7f6ee;color:var(--green2)}
+  .secret{background:#ffd84d;color:var(--ink);border-radius:18px;padding:18px 26px;font:700 clamp(30px,5vw,52px) 'Fredoka',sans-serif}
+  .cover{font:700 clamp(26px,4vw,40px) 'Fredoka',sans-serif}
+  .sub{font-size:17px;color:rgba(255,255,255,.75)}
+  .set{background:#f7f3ec;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+  .set h4{font:600 18px 'Fredoka',sans-serif;margin-bottom:8px}
+  </style>
+  <section class="panel" id="p-cha">
+    <div class="ph"><h2>🎭 Christmas Charades</h2></div>
+    <p class="how">One student acts out the sentence with NO words. The team must say the <b>complete sentence</b>: "Santa is dancing!" Full sentence = 200 points, only part of it = 100. You have 60 seconds.</p>
+    <div class="set"><h4>1. Choose the characters you want to use:</h4><div class="chips" id="chChars"></div>
+      <div class="row" style="margin-top:6px"><button class="btn ghost" id="chAll" style="font-size:16px;min-height:44px">Select all</button><button class="btn ghost" id="chNone" style="font-size:16px;min-height:44px">Clear</button></div></div>
+    <div class="stage" id="chStage"></div>
+    <div class="row">
+      <button class="btn red" id="chNew">🎲 New card</button>
+      <button class="btn gold" id="chPeek">👀 Actor: peek (3 s)</button>
+      <div class="timer" id="chTimer">1:00</div>
+      <button class="btn" id="chGo">▶ Timer</button>
+      <button class="btn ghost" id="chShow">📢 Show to everyone</button>
+    </div>
+    <div class="award" id="chAward"></div>
+  </section>
+
+  <!-- PICTIONARY -->
+  <section class="panel" id="p-pic">
+    <div class="ph"><h2>✏️ Pictionary</h2></div>
+    <p class="how">One student draws the word on the board. NO letters, NO numbers, NO talking! The team guesses in English. Correct in 60 seconds = 100 points.</p>
+    <div class="set"><h4>1. Choose the categories:</h4><div class="chips" id="pCats"></div></div>
+    <div class="stage" id="pStage"></div>
+    <div class="row">
+      <button class="btn red" id="pNew">🎲 New word</button>
+      <button class="btn gold" id="pPeek">👀 Artist: peek (3 s)</button>
+      <div class="timer" id="pTimer">1:00</div>
+      <button class="btn" id="pGo">▶ Timer</button>
+      <button class="btn ghost" id="pShow">📢 Show to everyone</button>
+    </div>
+    <div class="award" data-pts="100"></div>
+  </section>
+
+  <!-- PICTURE DICTATION -->
+  <style>
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+  .stp{background:#f7f3ec;border-radius:14px;padding:12px 14px;font-size:16px}
+  .stp b{display:block;font:600 20px 'Fredoka',sans-serif;color:var(--red)}
+  .pdpick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pdpick button{border:3px solid #e1d9cc;background:#fff;border-radius:14px;padding:8px 14px;font-weight:800;min-height:46px}
+  .pdpick button.on{border-color:var(--green);background:#e7f6ee;color:var(--green2)}
+  .pdwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media(max-width:860px){.pdwrap{grid-template-columns:1fr}}
+  .pdimg{position:relative;border-radius:20px;overflow:hidden;border:6px solid #ffd84d;background:#0e3b2c}
+  .pdimg svg{display:block;width:100%;height:auto}
+  .pdcover{position:absolute;inset:0;background:linear-gradient(160deg,#0e3b2c,#14563f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px}
+  .pdcover b{font:700 clamp(26px,4vw,40px) 'Fredoka',sans-serif}
+  .help{background:#fffaf0;border:3px solid #fde68a;border-radius:18px;padding:14px 16px}
+  .help h4{font:600 19px 'Fredoka',sans-serif;color:#92400e;margin:8px 0 6px}
+  .help h4:first-child{margin-top:0}
+  .ph2{display:flex;flex-wrap:wrap;gap:6px}
+  .ph2 span{background:#fff;border:2px solid #fde68a;border-radius:10px;padding:4px 10px;font-weight:700;font-size:15.5px}
+  .kw span{border-color:#86efac;background:#f0fdf4}
+  .cmp{margin-top:18px;display:none}
+  .cmp.on{display:block}
+  .ctab{width:100%;border-collapse:collapse;font-size:17px}
+  .ctab th{font:600 18px 'Fredoka',sans-serif;text-align:left;padding:8px;border-bottom:3px solid #e1d9cc}
+  .ctab td{padding:6px 8px;border-bottom:1px solid #eee}
+  .ctab td:not(:first-child),.ctab th:not(:first-child){text-align:center;width:120px}
+  .tick{width:46px;height:46px;border-radius:12px;border:3px solid #d6cdbd;background:#fff;font-size:24px;font-weight:800}
+  .tick.on{background:#22c55e;border-color:#16a34a;color:#fff}
+  .tot td{font:700 22px 'Fredoka',sans-serif;border-bottom:none}
+  .names input{width:100%;max-width:120px;border:none;border-bottom:2px solid #e1d9cc;text-align:center;font:600 17px 'Fredoka',sans-serif;background:transparent}
+  </style>
+  <section class="panel" id="p-pd">
+    <div class="ph"><h2>🖍️ Picture Dictation</h2></div>
+    <div class="steps">
+      <div class="stp"><b>1. Two artists</b>Two students (one from each team) stand at the board with their backs to the TV. NO looking!</div>
+      <div class="stp"><b>2. Describe</b>The class looks at the picture. Take turns: each student says ONE sentence. Use the helping phrases!</div>
+      <div class="stp"><b>3. Draw</b>The artists listen and draw. They can ask questions: "Where is the star?" "Is it big or small?"</div>
+      <div class="stp"><b>4. Compare</b>When the time ends, show the picture and check: 1 point for each thing in the right place!</div>
+    </div>
+    <div class="pdpick" id="pdPick"></div>
+    <div class="pdwrap">
+      <div>
+        <div class="pdimg"><div id="pdSvg"></div><div class="pdcover" id="pdCover"><div style="font-size:54px">🙈</div><b>Artists: turn around!</b><div>When the artists can't see the TV, press "Show picture".</div></div></div>
+        <div class="row">
+          <button class="btn" id="pdShowB">👀 Show picture</button>
+          <div class="timer" id="pdTimer">3:00</div>
+          <button class="btn gold" id="pdGo">▶ Timer</button>
+          <button class="btn red" id="pdCmp">🔍 Compare!</button>
+        </div>
+      </div>
+      <div class="help">
+        <h4>📍 Where is it?</h4>
+        <div class="ph2"><span>in the middle</span><span>on the left</span><span>on the right</span><span>at the top</span><span>at the bottom</span><span>in the top-left corner</span><span>on top of…</span><span>under…</span><span>next to…</span><span>between… and…</span><span>in front of…</span></div>
+        <h4>🎨 What is it like?</h4>
+        <div class="ph2"><span>There is a…</span><span>There are three…</span><span>It's big / small</span><span>It's red / green / yellow</span><span>a circle ⚪</span><span>a triangle 🔺</span><span>a square ⬜</span><span>a rectangle ▭</span><span>a star ⭐</span></div>
+        <h4>✏️ Instructions</h4>
+        <div class="ph2"><span>Draw a big…</span><span>Draw it on the left.</span><span>Color it red.</span><span>Make it bigger / smaller.</span><span>A little more to the right!</span><span>Erase it!</span><span>Yes, perfect! 👍</span></div>
+        <h4>🙋 Artists can ask</h4>
+        <div class="ph2"><span>Where is the…?</span><span>Is it big or small?</span><span>What color is it?</span><span>How many…?</span><span>Can you repeat, please?</span></div>
+        <h4>🔑 Key words for this picture</h4>
+        <div class="ph2 kw" id="pdKw"></div>
+      </div>
+    </div>
+    <div class="cmp" id="pdCmpBox">
+      <h3 class="fr" style="font-size:26px;margin:10px 0">✅ Check the drawings</h3>
+      <table class="ctab"><thead><tr><th>Did they draw…?</th><th class="names"><input value="Artist 1" aria-label="Artist 1 name"></th><th class="names"><input value="Artist 2" aria-label="Artist 2 name"></th></tr></thead><tbody id="pdRows"></tbody></table>
+      <div id="pdWin"></div>
+      <div class="fb info" id="pdModel"></div>
+      <div class="award" data-pts="200"></div>
+    </div>
+  </section>
+
+  <!-- GOODBYE -->
+  <style>
+  .wish{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:26px}
+  .wcard{border-radius:18px;padding:20px;font:600 clamp(21px,2.5vw,26px)/1.3 'Fredoka',sans-serif;color:#fff}
+  .wcard:nth-child(1){background:var(--red)}.wcard:nth-child(2){background:var(--green)}.wcard:nth-child(3){background:#2563eb}.wcard:nth-child(4){background:#9333ea}
+  .wcard small{display:block;font:700 15px 'Nunito',sans-serif;opacity:.85;margin-top:6px}
+  .awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:26px}
+  .acard{background:#fffaf0;border:3px dashed var(--gold);border-radius:18px;padding:16px;text-align:center}
+  .acard .ae{font-size:44px}
+  .acard .at{font:700 21px 'Fredoka',sans-serif;color:var(--red)}
+  .acard input{width:100%;border:none;border-bottom:2px solid #e1d9cc;text-align:center;font:600 20px 'Fredoka',sans-serif;background:transparent;padding:6px;margin-top:6px}
+  .bye{background:linear-gradient(160deg,#0e3b2c,#1b7f4b 55%,#9e1b1b);color:#fff;border-radius:24px;padding:clamp(24px,5vw,48px);text-align:center;position:relative;overflow:hidden}
+  .bye h3{font-size:clamp(34px,6vw,58px);line-height:1.05;margin-bottom:14px;position:relative}
+  .bye h3 span{color:#ffd84d}
+  .bye p{font-size:clamp(18px,2.2vw,22px);max-width:760px;margin:0 auto 14px;position:relative}
+  .emo{font-size:40px;display:flex;gap:14px;justify-content:center;position:relative}
+  .emo span{display:inline-block;animation:sway 2.5s ease-in-out infinite}.emo span:nth-child(2n){animation-delay:.4s}
+  @keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+  .cp{position:absolute;top:-20px;animation:cf 4s ease-in forwards}
+  @keyframes cf{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+  </style>
+  <section class="panel" id="p-bye">
+    <div class="ph"><h2>🌟 Christmas Wishes &amp; Goodbye</h2></div>
+    <p class="how">Each student chooses a card and completes the sentence out loud.</p>
+    <div class="wish">
+      <div class="wcard">🎁 For Christmas, I want…<small>…because…</small></div>
+      <div class="wcard">🎄 On Christmas Eve, I'm going to…<small>…with my…</small></div>
+      <div class="wcard">😄 My favourite thing in Junior 2 was…<small>…because it was…</small></div>
+      <div class="wcard">🚀 Next year, I want to learn…<small>…in English!</small></div>
+    </div>
+    <h3 class="fr" style="font-size:28px;margin-bottom:10px">🏅 Junior 2 Awards</h3>
+    <p class="how">Type a name under each award and say why!</p>
+    <div class="awards" id="awards"></div>
+    <div class="row" style="margin:0 0 22px"><button class="btn gold" id="win">🏆 And the winning team is…</button></div>
+    <div id="winBox"></div>
+    <div class="bye">
+      <div class="snowbox" id="snow2"></div>
+      <h3>Thank you, Junior 2!<br><span>Merry Christmas! 🎄</span></h3>
+      <p>You worked hard, you were brave, and you spoke English every class. I'm so proud of you!</p>
+      <p>Enjoy your holidays, eat lots of buñuelos, watch a movie in English… and see you next year! 👋</p>
+      <div class="emo"><span>🎅</span><span>⛄</span><span>🎁</span><span>⭐</span><span>🦌</span><span>💛</span></div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+</main>
+<div class="confetti" id="confetti"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* snow + confetti */
+function snow(id,n){const w=document.getElementById(id);for(let i=0;i<n;i++){const f=document.createElement('div');f.className='flake';f.textContent='❄';f.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;opacity:${.35+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;w.appendChild(f)}}
+snow('snow1',30);snow('snow2',30);
+function confetti(){const w=$('#confetti');const cs=['#d62828','#1b7f4b','#f2b705','#ffd84d','#fff','#2563eb'];for(let i=0;i<80;i++){const p=document.createElement('div');p.className='cp';const s=7+Math.random()*9;p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${Math.random()>.5?s:s*.4}px;background:${cs[i%cs.length]};border-radius:${Math.random()>.5?'50%':'2px'};animation-delay:${Math.random()*1.5}s;animation-duration:${3+Math.random()*2}s`;w.appendChild(p)}setTimeout(()=>w.innerHTML='',6000)}
+window.addEventListener('load',()=>setTimeout(confetti,400));
+$('#title').onclick=confetti;
+
+/* teams */
+const COLORS=['#d62828','#1b7f4b','#2563eb','#9333ea','#ea580c','#0891b2'];
+const NAMES=['Santa','Elves','Reindeer','Snowmen','Penguins','Stars'];
+let teams;try{teams=JSON.parse(localStorage.getItem('j2c17-teams'))}catch(e){}
+if(!Array.isArray(teams)||!teams.length)teams=NAMES.slice(0,4).map(n=>({n:'Team '+n,s:0}));
+const save=()=>{try{localStorage.setItem('j2c17-teams',JSON.stringify(teams))}catch(e){}};
+function renderScore(){$('#score').innerHTML=teams.map((t,i)=>`<div class="team" style="--c:${COLORS[i]}"><input value="${esc(t.n)}" data-name="${i}" aria-label="Team name"><div class="pts">${t.s}</div><div class="adj"><button data-add="${i}" data-v="-100">−100</button><button data-add="${i}" data-v="100">+100</button></div></div>`).join('');renderAwards();renderTF()}
+function renderAwards(){$$('.award').forEach(el=>{const p=+el.dataset.pts;if(!p){el.innerHTML='';return}el.innerHTML=`<span>Give ${p} points to:</span>`+teams.map((t,i)=>`<button data-add="${i}" data-v="${p}" style="--c:${COLORS[i]}">${esc(t.n)}</button>`).join('')})}
+function addPts(i,v){teams[i].s+=v;save();const el=$$('.team .pts')[i];if(el){el.textContent=teams[i].s;el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),250)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;addPts(+b.dataset.add,+b.dataset.v);if(b.closest('.award'))b.disabled=true});
+document.addEventListener('input',e=>{const i=e.target.dataset.name;if(i===undefined)return;teams[+i].n=e.target.value||'Team';save();renderAwards();renderTF()});
+$('#tPlus').onclick=()=>{if(teams.length<6){teams.push({n:'Team '+NAMES[teams.length],s:0});save();renderScore()}};
+$('#tMinus').onclick=()=>{if(teams.length>2){teams.pop();save();renderScore()}};
+$('#tReset').onclick=()=>{teams.forEach(t=>t.s=0);save();renderScore()};
+
+/* tabs */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.tab));if(window.speechSynthesis)speechSynthesis.cancel()});
+
+/* modal */
+const modal=$('#modal');const closeModal=()=>modal.classList.remove('on');
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* timers */
+function makeTimer(el,btn,secs){let left=secs,id=null;const show=()=>{el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  const stop=()=>{clearInterval(id);id=null;btn.textContent='▶ Timer'};
+  const reset=()=>{stop();left=secs;el.classList.remove('end');show()};
+  btn.onclick=()=>{if(id){stop();return}if(left<=0)reset();btn.textContent='⏸ Pause';id=setInterval(()=>{left--;show();if(left<=0){stop();el.classList.add('end')}},1000)};
+  show();return{reset}}
+
+/* ===== MOVIES ===== */
+const MOVIES=[
+ ["Home Alone","🏠",["A big family travels to France for Christmas.","They forget their eight-year-old son at home!","Two thieves try to get into the house, but the boy has lots of funny traps."]],
+ ["The Grinch","💚",["He lives on a mountain with his dog, Max.","He is green and he hates Christmas.","He steals all the presents from the town of Whoville."]],
+ ["Elf","🧝",["A man grows up at the North Pole with Santa.","He is very tall, but he thinks he is an elf!","He travels to New York to find his real dad."]],
+ ["The Polar Express","🚂",["A boy is not sure that Santa is real.","On Christmas Eve, a magic train stops in front of his house.","The train takes children to the North Pole."]],
+ ["Klaus","✉️",["A lazy young postman has to work on a cold, sad island.","He meets a big man who makes wooden toys in the forest.","Together they give toys to the children… and start a famous Christmas tradition."]],
+ ["Arthur Christmas","🎅",["Santa's youngest son works answering children's letters.","On Christmas night, ONE present is not delivered!","He has to take a bicycle to a little girl before the morning."]],
+ ["The Nightmare Before Christmas","🎃",["The king of Halloween Town is bored.","One day he finds a happy town with lights, snow and presents.","He decides that this year HE is going to be Santa Claus!"]],
+ ["A Christmas Carol","👻",["An old man loves money and hates Christmas.","Three ghosts visit him on Christmas Eve.","His name is Ebenezer Scrooge."]],
+ ["The Santa Clause","🧔",["A dad and his son hear a noise on the roof on Christmas Eve.","The dad puts on a red suit he finds in the snow…","…and slowly he becomes the new Santa Claus!"]],
+ ["Rudolph the Red-Nosed Reindeer","🦌",["The other reindeer laugh at him and don't play with him.","His nose is very special: it shines!","One foggy night, he helps Santa's sleigh to find the way."]],
+ ["The Christmas Chronicles","🛷",["A brother and sister want to film Santa with a video camera.","They hide in his sleigh by accident.","The sleigh crashes, and they must help Santa save Christmas in one night."]]
+];
+let mOrder=shuffle(MOVIES.map((_,i)=>i)),mI=0,mClue=1,mShown=false;
+function renderMovie(){const m=MOVIES[mOrder[mI]];const pts=[300,200,100];
+  $('#mClues').innerHTML=m[2].map((c,i)=>i<mClue?`<div class="clue"><small>Clue ${i+1} · ${pts[i]} points</small>${c}</div>`:`<div class="clue hid"><small>Clue ${i+1} · ${pts[i]} points</small>…</div>`).join('');
+  $('#mAns').innerHTML=mShown?`<div class="answer">${m[1]} ${m[0]}</div>`:'';
+  $('#mClue').disabled=mClue>=3||mShown;$('#mCount').textContent=`Movie ${mI+1} / ${MOVIES.length}`;
+  const p=mShown?pts[mClue-1]:0;$('#mAward').dataset.pts=mShown?p:'';renderAwards();
+  if(mShown)$('#mAward').querySelector('span').textContent=`Guessed after clue ${mClue}? Give ${p} points to:`}
+$('#mClue').onclick=()=>{if(mClue<3){mClue++;renderMovie()}};
+$('#mShow').onclick=()=>{mShown=true;renderMovie()};
+$('#mNext').onclick=()=>{mI=(mI+1)%MOVIES.length;mClue=1;mShown=false;renderMovie()};
+
+/* ===== MYSTERY GIFTS ===== */
+const GIFTS=[
+ ["❓ Question",100,"What's this in English? 🧤","Gloves"],
+ ["❓ Question",100,"Complete: Santa ___ (live) at the North Pole.","lives"],
+ ["⭐ Challenge",200,"Say 5 things that are RED in 15 seconds!","Examples: Santa's suit, an apple, a tomato, a fire truck, a strawberry…"],
+ ["❓ Question",200,"Spell the word CHRISTMAS out loud.","C-H-R-I-S-T-M-A-S"],
+ ["🎉 Surprise!",200,"FREE POINTS! Your team gets 200 points. Merry Christmas! 🎁",""],
+ ["❓ Question",200,"One present, two ___. One mouse, two ___.","presents · mice"],
+ ["❓ Question",200,"Complete: An elephant is ___ (big) than a reindeer.","bigger"],
+ ["⭐ Challenge",300,"Sing the first line of 'Jingle Bells' as a team! 🎶","Jingle bells, jingle bells, jingle all the way! 🔔"],
+ ["❓ Question",200,"Complete: ___ three candles on the table. (There is / There are)","There are"],
+ ["😈 Surprise!",100,"STEAL! Take 100 points from another team. Choose carefully! 😈","Use the −100 / +100 buttons on the scoreboard."],
+ ["❓ Question",200,"Can a penguin fly? Answer with a full sentence.","No, it can't. (No, a penguin can't fly.)"],
+ ["❓ Question",300,"Complete: Yesterday I ___ (eat) a lot of cake!","ate"],
+ ["⭐ Challenge",200,"Count from 20 to 0 in English in 15 seconds!","20, 19, 18… 3, 2, 1, 0! 🚀"],
+ ["❓ Question",200,"What are you doing right now? Answer with a full sentence.","Example: I'm playing a game! / We're having a party!"],
+ ["💛 Surprise!",100,"KINDNESS! Give 100 of YOUR points to another team. Christmas is about sharing! 💛","Use the −100 / +100 buttons on the scoreboard."],
+ ["⭐ Challenge",300,"Make ONE sentence with these 3 words: snow · dog · happy","Example: My dog is happy because it's snowing! ❄️"]
+];
+const gUsed=new Set();
+function renderGifts(){$('#gifts').innerHTML=GIFTS.map((g,i)=>`<button class="gbox${gUsed.has(i)?' used':''}" data-g="${i}"><span>${i+1}</span>${gUsed.has(i)?'✔':'🎁'}</button>`).join('')}
+$('#gifts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const i=+b.dataset.g;const [type,pts,q,a]=GIFTS[i];gUsed.add(i);renderGifts();
+  const auto=type.startsWith('🎉');
+  $('#mbox').innerHTML=`<div class="mtype">${type}${auto?'':` · ${pts} points`}</div><div class="mq">${q}</div><div id="gAns"></div><div class="row">${a?'<button class="btn gold" id="gShowA">👀 Answer</button>':''}<button class="btn ghost" id="gClose">Close</button></div>${auto?`<div class="award" data-pts="${pts}"></div>`:''}`;
+  modal.classList.add('on');renderAwards();
+  if($('#gShowA'))$('#gShowA').onclick=()=>{$('#gAns').innerHTML=`<div class="fb ok">${a}</div>${type.startsWith('❓')||type.startsWith('⭐')?`<div class="award" data-pts="${pts}"></div>`:''}`;renderAwards();$('#gShowA').remove()};
+  $('#gClose').onclick=closeModal});
+$('#gReset').onclick=()=>{gUsed.clear();renderGifts()};
+renderGifts();
+
+/* ===== ZOOM ===== */
+const ZOOM=[["🎅","Santa Claus"],["🦌","a reindeer"],["⛄","a snowman"],["🎄","a Christmas tree"],["🍪","a cookie"],["🧦","a sock"],["🔔","a bell"],["🐧","a penguin"],["⭐","a star"],["🎁","a present"],["🧣","a scarf"],["🛷","a sleigh"],["🕯️","a candle"],["🍫","chocolate"],["🧤","gloves"],["🍭","a lollipop"]];
+let zOrder=shuffle(ZOOM.map((_,i)=>i)),zI=-1,zStart=0,zRun=false,zRaf=null;const ZT=18000;
+function zPoints(){const t=(Date.now()-zStart)/ZT;return t<.34?300:t<.67?200:100}
+function zTick(){if(!zRun)return;const t=Math.min(1,(Date.now()-zStart)/ZT);$('#zBar').style.width=(100-t*100)+'%';$('#zPts').textContent=`Now worth: ${zPoints()} points`;if(t<1)zRaf=requestAnimationFrame(zTick);else zRun=false}
+$('#zGo').onclick=()=>{zI=(zI+1)%ZOOM.length;const [e]=ZOOM[zOrder[zI]];const z=$('#zEmo');
+  z.style.transition='none';z.style.transformOrigin=`${20+Math.random()*60}% ${20+Math.random()*60}%`;z.style.transform='scale(9)';z.textContent=e;$('#zAns').textContent='';$('#zAward').dataset.pts='';renderAwards();
+  void z.offsetWidth;z.style.transition=`transform ${ZT/1000}s linear`;z.style.transform='scale(1)';zStart=Date.now();zRun=true;cancelAnimationFrame(zRaf);zTick();$('#zGo').textContent='▶ Next picture'};
+$('#zStop').onclick=()=>{if(!zRun)return;zRun=false;const z=$('#zEmo');const cur=getComputedStyle(z).transform;z.style.transition='none';z.style.transform=cur;const p=zPoints();$('#zPts').textContent=`Stopped! ${p} points`;$('#zAward').dataset.pts=p;renderAwards()};
+$('#zShow').onclick=()=>{if(zI<0)return;zRun=false;const z=$('#zEmo');z.style.transition='transform .6s';z.style.transform='scale(1)';$('#zAns').textContent=`It's ${ZOOM[zOrder[zI]][1]}!`;if(!$('#zAward').dataset.pts){$('#zAward').dataset.pts=100;renderAwards()}};
+
+/* ===== UNSCRAMBLE ===== */
+const WORDS=[["SNOWMAN","⛄"],["PRESENT","🎁"],["REINDEER","🦌"],["COOKIE","🍪"],["CANDLE","🕯️"],["STAR","⭐"],["BELL","🔔"],["SCARF","🧣"],["GLOVES","🧤"],["ANGEL","👼"],["SLEIGH","🛷"],["WINTER","❄️"],["CHOCOLATE","🍫"],["PENGUIN","🐧"],["FAMILY","👨‍👩‍👧"]];
+let sOrder=shuffle(WORDS.map((_,i)=>i)),sI=0;const sT=makeTimer($('#sTimer'),$('#sGo'),30);
+function scramble(w){let s;do{s=shuffle(w.split('')).join('')}while(s===w&&w.length>1);return s}
+function renderScr(){const [w]=WORDS[sOrder[sI]];$('#sTiles').innerHTML=scramble(w).split('').map(c=>`<div class="tile">${c}</div>`).join('');$('#sHint').textContent='';$('#sAns').innerHTML='';$('#sCount').textContent=`Word ${sI+1} / ${WORDS.length}`;sT.reset();renderAwards()}
+$('#sHintB').onclick=()=>$('#sHint').textContent=WORDS[sOrder[sI]][1];
+$('#sShow').onclick=()=>{$('#sAns').innerHTML=WORDS[sOrder[sI]][0].split('').map(c=>`<div class="tile ans">${c}</div>`).join('');$('#sHint').textContent=WORDS[sOrder[sI]][1]};
+$('#sNext').onclick=()=>{sI=(sI+1)%WORDS.length;renderScr()};
+renderScr();
+
+/* ===== VOICE ===== */
+const tts='speechSynthesis' in window;let VOICES=[];
+function rank(v){const n=v.name;let s=0;if(/natural|neural|online|premium|enhanced/i.test(n))s+=60;if(/Google/i.test(n))s+=35;if(/Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Sonia|Ryan|Libby|Samantha|Allison|Daniel|Serena|Karen|Moira|Tessa/i.test(n))s+=25;if(/en[-_]US/i.test(v.lang))s+=6;else if(/en[-_]GB/i.test(v.lang))s+=5;if(/espeak|compact|zira|david|mark|fred|albert|bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|wobble|zarvox|superstar|grandpa|grandma|junior|ralph|kathy|bahh/i.test(n))s-=60;return s}
+function loadVoices(){if(!tts)return;VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));const sel=$('#voice');if(!VOICES.length){sel.innerHTML='<option>Default voice</option>';return}let saved=null;try{saved=localStorage.getItem('j2c17-voice')}catch(e){}sel.innerHTML=VOICES.map((v,i)=>`<option value="${i}">${rank(v)>=50?'⭐ ':''}${esc(v.name)} (${esc(v.lang)})</option>`).join('');const si=VOICES.findIndex(v=>v.name===saved);sel.value=String(si>=0?si:0)}
+if(tts){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,700)}else $('#voice').innerHTML='<option>This browser cannot read aloud: the teacher reads the sentence</option>';
+$('#voice').addEventListener('change',()=>{const v=VOICES[+$('#voice').value];try{if(v)localStorage.setItem('j2c17-voice',v.name)}catch(e){}});
+function speak(t,rate){if(!tts)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=VOICES[+$('#voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}
+
+/* ===== LISTEN ===== */
+const LIS=[
+ ["The elf is drinking hot chocolate.",["🧝☕","🧝🍪","🧝🎁"]],
+ ["There are three presents under the tree.",["🎄🎁🎁🎁","🎄🎁","🎄🎁🎁"]],
+ ["The penguin is sleeping.",["🐧💤","🐧🍽️","🐧⚽"]],
+ ["I want a bike for Christmas.",["🚲","🛴","🛹"]],
+ ["It's snowing and it's very cold.",["🌨️🥶","☀️🥵","🌧️☂️"]],
+ ["We eat pizza on Christmas Eve.",["🍕","🍗","🍝"]],
+ ["Santa is reading a book.",["🎅📖","🎅🎮","🎅📺"]],
+ ["There are two candles and one bell.",["🕯️🕯️🔔","🕯️🔔🔔","🕯️🕯️🕯️"]],
+ ["My sister is opening a present.",["👧🎁","👦🎁","👧📖"]],
+ ["It's twelve o'clock. Happy New Year!",["🕛🎆","🕒🎂","🕛😴"]],
+ ["The cat is playing with a ball.",["🐱⚽","🐶⚽","🐱🧶"]],
+ ["My grandma is cooking a big chicken.",["👵🍗","👴🍗","👵🍰"]],
+ ["The snowman has a carrot nose and a hat.",["⛄🥕🎩","⛄🧣","⛄🥕"]],
+ ["The children are singing Christmas songs.",["🧒🧒🎶","🧒🧒⚽","🧒🧒📚"]]
+];
+let lOrder=shuffle(LIS.map((_,i)=>i)),lI=0,lMap=[];
+function renderLis(){const [,o]=LIS[lOrder[lI]];lMap=shuffle([0,1,2]);$('#lOpts').innerHTML=lMap.map((k,i)=>`<div class="lopt" data-k="${k}"><b>${'ABC'[i]}</b>${o[k]}</div>`).join('');$('#lAns').textContent='';$('#lCount').textContent=`${lI+1} / ${LIS.length}`;renderAwards()}
+$('#lPlay').onclick=()=>speak(LIS[lOrder[lI]][0],.85);
+$('#lSlow').onclick=()=>speak(LIS[lOrder[lI]][0],.6);
+$('#lShow').onclick=()=>{$$('.lopt').forEach(x=>x.classList.add(x.dataset.k==='0'?'right':'wrong'));$('#lAns').textContent=`"${LIS[lOrder[lI]][0]}"`};
+$('#lNext').onclick=()=>{lI=(lI+1)%LIS.length;renderLis()};
+renderLis();
+
+/* ===== TRUE FALSE ===== */
+const TF=[
+ ["In Australia, Christmas is in summer. ☀️",1,"TRUE! People often go to the beach on Christmas Day."],
+ ["Penguins live at the North Pole. 🐧",0,"FALSE! Penguins live in the south, near the South Pole. Polar bears live in the north!"],
+ ["Santa Claus usually wears a blue suit. 🎅",0,"FALSE! His suit is red and white."],
+ ["Christmas trees are a tradition from Germany. 🎄",1,"TRUE! Germans started decorating trees hundreds of years ago."],
+ ["In Japan, many families eat fried chicken at Christmas. 🍗",1,"TRUE! It's a very popular tradition there."],
+ ["Reindeer can't live in cold places. 🦌",0,"FALSE! Reindeer LOVE cold places, like Finland, Norway and Canada."],
+ ["In Colombia, December 7th is Little Candles Day. 🕯️",1,"TRUE! Families light candles and lanterns at night."],
+ ["Snowmen are made of ice cream. ⛄",0,"FALSE! They're made of snow… but that would be delicious! 🍦"],
+ ["A candy cane looks like the letter J. 🍭",1,"TRUE! Turn it upside down and it's a J!"],
+ ["It snows in every country at Christmas. ❄️",0,"FALSE! In Colombia, Brazil or Australia, it's usually warm."],
+ ["A gingerbread man is a cookie. 🍪",1,"TRUE! A cookie with the shape of a little person."],
+ ["Rudolph the reindeer has a green nose. 🦌",0,"FALSE! Rudolph's nose is red and it shines."],
+ ["The first Christmas cards were made in England. ✉️",1,"TRUE! The first ones were made in London in 1843."],
+ ["In the UK, the day after Christmas is called Boxing Day. 🥊",1,"TRUE! But it's not about boxing. It's a holiday for family and shopping!"],
+ ["Santa's reindeer live in the jungle. 🌴",0,"FALSE! They live at the North Pole, of course!"]
+];
+let tfI=0,tfV={},tfDone={};
+function renderTF(){if(!$('#tfQ'))return;const [q,a,ex]=TF[tfI];const v=tfV[tfI]||{},d=tfDone[tfI];
+  $('#tfQ').textContent=q;$('#tfA').innerHTML=d?`<div class="answer">${a?'✅ TRUE':'❌ FALSE'}</div><div style="font-size:22px">${ex.replace(/^(TRUE|FALSE)! /,'')}</div>`:'';
+  $('#tfV').innerHTML=teams.map((t,i)=>`<div class="vr" style="--c:${COLORS[i]}"><b>${esc(t.n)}</b><button data-tv="${i}" data-val="1" class="${v[i]===1?'sel':''}" ${d?'disabled':''}>True</button><button data-tv="${i}" data-val="0" class="${v[i]===0?'sel':''}" ${d?'disabled':''}>False</button>${d&&v[i]!==undefined?(v[i]===a?' ✅':' ❌'):''}</div>`).join('');
+  $('#tfRev').disabled=!!d;$('#tfCount').textContent=`${tfI+1} / ${TF.length}`}
+$('#tfV').addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(!b)return;(tfV[tfI]=tfV[tfI]||{})[b.dataset.tv]=+b.dataset.val;renderTF()});
+$('#tfRev').onclick=()=>{tfDone[tfI]=true;const v=tfV[tfI]||{};teams.forEach((t,i)=>{if(v[i]===TF[tfI][1])addPts(i,100)});renderTF()};
+$('#tfNext').onclick=()=>{tfI=(tfI+1)%TF.length;renderTF()};
+
+/* ===== CHARADES ===== */
+const CHARS=[["🎅","Santa"],["🤶","Mrs. Claus"],["🧝","An elf"],["🦌","A reindeer"],["⛄","A snowman"],["🐧","A penguin"],["🍪","A gingerbread man"],["👼","An angel"],["🐻‍❄️","A polar bear"],["🐱","A cat"],["🐶","A dog"],["👵","My grandma"],["🤖","A robot"],["👶","A baby"]];
+const ACTIONS=["dancing","sleeping","eating a cookie","singing","skiing","opening a present","decorating the Christmas tree","swimming","playing football","crying","laughing","flying","reading a book","taking a selfie","cooking","running","ice skating","wrapping a present","playing the guitar","drinking hot chocolate","building a snowman","sneezing","driving a car","brushing teeth","climbing a tree","watching TV"];
+let chOn=new Set([0,2,3,4,5,6]),chCur=null;const chT=makeTimer($('#chTimer'),$('#chGo'),60);
+function renderChips(){$('#chChars').innerHTML=CHARS.map((c,i)=>`<button class="chip${chOn.has(i)?' on':''}" data-c="${i}">${c[0]} ${c[1]}</button>`).join('')}
+$('#chChars').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;chOn.has(i)?chOn.delete(i):chOn.add(i);renderChips()});
+$('#chAll').onclick=()=>{CHARS.forEach((_,i)=>chOn.add(i));renderChips()};
+$('#chNone').onclick=()=>{chOn.clear();renderChips()};
+function chStage(mode){const st=$('#chStage');
+  if(!chCur){st.innerHTML='<div class="cover">🎭 Press "New card"</div><div class="sub">Choose the characters first!</div>';return}
+  const txt=`${chCur[0]} ${chCur[1]} is ${chCur[2]}.`;
+  st.innerHTML=mode==='show'?`<div class="secret">${txt}</div>`:`<div class="cover">🤫 Secret card ready!</div><div class="sub">Actor: come to the front and press "peek". Everyone else: look away! 🙈</div>`}
+$('#chNew').onclick=()=>{const list=[...chOn];if(!list.length){$('#chStage').innerHTML='<div class="cover">⚠️ Choose at least one character!</div>';return}const c=CHARS[list[Math.floor(Math.random()*list.length)]];chCur=[c[0],c[1],ACTIONS[Math.floor(Math.random()*ACTIONS.length)]];chStage('hide');chT.reset();$('#chAward').dataset.pts='';renderAwards()};
+let chPeekT;$('#chPeek').onclick=()=>{if(!chCur)return;chStage('show');clearTimeout(chPeekT);chPeekT=setTimeout(()=>chStage('hide'),3000)};
+$('#chShow').onclick=()=>{if(!chCur)return;clearTimeout(chPeekT);chStage('show');const a=$('#chAward');a.innerHTML='';a.dataset.pts=200;renderAwards();a.insertAdjacentHTML('beforeend',' <span style="width:100%">Only part of the sentence? Use +100 on the scoreboard.</span>')};
+renderChips();chStage();
+
+/* ===== PICTIONARY ===== */
+const PCATS={
+ "🎄 Christmas":["Santa Claus","a reindeer","a snowman","a Christmas tree","a present","a star","a bell","a candle","a sleigh","an angel","a stocking","a chimney","a gingerbread man","fireworks"],
+ "🐾 Animals":["a penguin","a polar bear","a cat","a dog","a fish","a snake","a giraffe","an elephant","a monkey","a bird","a spider","a horse"],
+ "🍕 Food":["pizza","a cake","an ice cream","a hamburger","a banana","chicken","a sandwich","eggs","a cookie","spaghetti","an apple","a buñuelo"],
+ "🏠 Home":["a bed","a sofa","a lamp","a door","a window","a clock","a TV","a chair","a bathtub","a fridge","a computer","a mirror"],
+ "👕 Clothes":["a hat","a scarf","gloves","shoes","a T-shirt","a dress","sunglasses","a jacket","socks","a skirt","boots","a cap"],
+ "⚽ Sports & fun":["football","a bike","skateboarding","swimming","basketball","a video game","the beach","a kite","a guitar","a camera","a swing","a roller coaster"]
+};
+let pOn=new Set(Object.keys(PCATS)),pCur=null,pUsed=new Set();const pT=makeTimer($('#pTimer'),$('#pGo'),60);
+function renderCats(){$('#pCats').innerHTML=Object.keys(PCATS).map(c=>`<button class="chip${pOn.has(c)?' on':''}" data-p="${esc(c)}">${c}</button>`).join('')}
+$('#pCats').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const c=b.dataset.p;pOn.has(c)?pOn.delete(c):pOn.add(c);renderCats()});
+function pStage(mode){const st=$('#pStage');if(!pCur){st.innerHTML='<div class="cover">✏️ Press "New word"</div>';return}
+  st.innerHTML=mode==='show'?`<div class="secret">${pCur}</div>`:`<div class="cover">🤫 Secret word ready!</div><div class="sub">Artist: come to the front and press "peek". Everyone else: look away! 🙈</div>`}
+$('#pNew').onclick=()=>{let pool=[...pOn].flatMap(c=>PCATS[c]);if(!pool.length){$('#pStage').innerHTML='<div class="cover">⚠️ Choose at least one category!</div>';return}let free=pool.filter(w=>!pUsed.has(w));if(!free.length){pUsed.clear();free=pool}pCur=free[Math.floor(Math.random()*free.length)];pUsed.add(pCur);pStage('hide');pT.reset();renderAwards()};
+let pPeekT;$('#pPeek').onclick=()=>{if(!pCur)return;pStage('show');clearTimeout(pPeekT);pPeekT=setTimeout(()=>pStage('hide'),3000)};
+$('#pShow').onclick=()=>{if(!pCur)return;clearTimeout(pPeekT);pStage('show')};
+renderCats();pStage();
+
+/* ===== PICTURE DICTATION ===== */
+const P=n=>n.toFixed(1);
+const D={
+ sky:(c)=>`<rect width="400" height="300" fill="${c}"/>`,
+ ground:(y)=>`<path d="M0,${y} Q100,${y-8} 200,${y} T400,${y} V300 H0Z" fill="#fff" stroke="#cbd5e1"/>`,
+ star:(cx,cy,r,f='#f7c600')=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p.push(P(cx+rr*Math.cos(a))+','+P(cy+rr*Math.sin(a)))}return `<polygon points="${p.join(' ')}" fill="${f}" stroke="#a07800" stroke-width="1.5"/>`},
+ tree:(cx,by,h)=>{const w=h*.75,t=(b,a,ww)=>`<polygon points="${P(cx-ww/2)},${P(by-h*b)} ${cx},${P(by-h*a)} ${P(cx+ww/2)},${P(by-h*b)}" fill="#1f8a4c" stroke="#0f5132" stroke-width="2"/>`;return `<rect x="${P(cx-w*.08)}" y="${P(by-h*.15)}" width="${P(w*.16)}" height="${P(h*.15)}" fill="#8b5a2b"/>`+t(.12,.55,w)+t(.4,.8,w*.78)+t(.66,1,w*.55)},
+ ball:(cx,cy,r,f)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="#7f1d1d" stroke-width="1.5"/><circle cx="${cx-r*.35}" cy="${cy-r*.35}" r="${r*.25}" fill="#fff" opacity=".7"/>`,
+ present:(x,y,w,h,f,rb='#f7c600')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#1d2b24" stroke-width="2" rx="3"/><rect x="${x+w/2-4}" y="${y}" width="8" height="${h}" fill="${rb}"/><rect x="${x}" y="${y+h/2-4}" width="${w}" height="8" fill="${rb}"/><ellipse cx="${x+w/2-9}" cy="${y-6}" rx="10" ry="7" fill="${rb}" stroke="#1d2b24" stroke-width="1.5"/><ellipse cx="${x+w/2+9}" cy="${y-6}" rx="10" ry="7" fill="${rb}" stroke="#1d2b24" stroke-width="1.5"/>`,
+ snowman:(cx,gy,s,sc='#d62828',hat=true)=>{const b=30*s,m=22*s,hd=16*s,yb=gy-b,ym=yb-b-m+6*s,yh=ym-m-hd+5*s;let o=`<line x1="${P(cx-m)}" y1="${P(ym)}" x2="${P(cx-m-28*s)}" y2="${P(ym-20*s)}" stroke="#6b3e1f" stroke-width="${P(3*s)}"/><line x1="${P(cx+m)}" y1="${P(ym)}" x2="${P(cx+m+28*s)}" y2="${P(ym-20*s)}" stroke="#6b3e1f" stroke-width="${P(3*s)}"/>`;
+  o+=[[yb,b],[ym,m],[yh,hd]].map(([y,r])=>`<circle cx="${cx}" cy="${P(y)}" r="${P(r)}" fill="#fff" stroke="#94a3b8" stroke-width="2"/>`).join('');
+  o+=[-8,0,8].map(d=>`<circle cx="${cx}" cy="${P(ym+d*s*1.4)}" r="${P(2.6*s)}" fill="#1d2b24"/>`).join('');
+  o+=`<circle cx="${P(cx-5*s)}" cy="${P(yh-3*s)}" r="${P(2*s)}" fill="#1d2b24"/><circle cx="${P(cx+5*s)}" cy="${P(yh-3*s)}" r="${P(2*s)}" fill="#1d2b24"/><polygon points="${cx},${P(yh)} ${P(cx+16*s)},${P(yh+3*s)} ${cx},${P(yh+5*s)}" fill="#f97316"/>`;
+  o+=`<rect x="${P(cx-m*.9)}" y="${P(ym-m+2*s)}" width="${P(m*1.8)}" height="${P(7*s)}" rx="3" fill="${sc}"/><rect x="${P(cx+m*.3)}" y="${P(ym-m+2*s)}" width="${P(7*s)}" height="${P(20*s)}" rx="3" fill="${sc}"/>`;
+  if(hat)o+=`<rect x="${P(cx-hd*1.2)}" y="${P(yh-hd+1)}" width="${P(hd*2.4)}" height="${P(4*s)}" fill="#111"/><rect x="${P(cx-hd*.75)}" y="${P(yh-hd-18*s)}" width="${P(hd*1.5)}" height="${P(19*s)}" fill="#111"/>`;return o},
+ house:(x,gy,w,h,roof='#d62828',wreath=false)=>{const top=gy-h;return `<rect x="${x+w*.68}" y="${top-h*.55}" width="${w*.12}" height="${h*.45}" fill="#9a4a2f" stroke="#1d2b24" stroke-width="2"/><circle cx="${x+w*.74}" cy="${top-h*.66}" r="7" fill="#cbd5e1"/><circle cx="${x+w*.79}" cy="${top-h*.8}" r="9" fill="#cbd5e1"/><circle cx="${x+w*.86}" cy="${top-h*.96}" r="11" fill="#cbd5e1"/><rect x="${x}" y="${top}" width="${w}" height="${h}" fill="#f4d6a0" stroke="#1d2b24" stroke-width="2"/><polygon points="${x-12},${top} ${x+w/2},${top-h*.6} ${x+w+12},${top}" fill="${roof}" stroke="#1d2b24" stroke-width="2"/><rect x="${x+w/2-w*.1}" y="${gy-h*.55}" width="${w*.2}" height="${h*.55}" fill="#8b5a2b" stroke="#1d2b24" stroke-width="2"/>${wreath?`<circle cx="${x+w/2}" cy="${gy-h*.38}" r="${w*.06}" fill="none" stroke="#1f8a4c" stroke-width="5"/>`:''}<rect x="${x+w*.1}" y="${top+h*.2}" width="${w*.2}" height="${w*.2}" fill="#fde047" stroke="#1d2b24" stroke-width="2"/><rect x="${x+w*.7}" y="${top+h*.2}" width="${w*.2}" height="${w*.2}" fill="#fde047" stroke="#1d2b24" stroke-width="2"/>`},
+ moon:(cx,cy,r,sky,full=false)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fef3c7"/>`+(full?'':`<circle cx="${cx+r*.45}" cy="${cy-r*.2}" r="${r*.85}" fill="${sky}"/>`),
+ sun:(cx,cy,r)=>Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<line x1="${P(cx+Math.cos(a)*(r+4))}" y1="${P(cy+Math.sin(a)*(r+4))}" x2="${P(cx+Math.cos(a)*(r+14))}" y2="${P(cy+Math.sin(a)*(r+14))}" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>`}).join('')+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fbbf24"/>`,
+ stocking:(x,y,f)=>`<path d="M${x},${y} h24 v34 l14,8 q8,5 3,12 l-3,3 q-5,4 -12,0 l-26,-15 z" fill="${f}" stroke="#1d2b24" stroke-width="2"/><rect x="${x-3}" y="${y-8}" width="30" height="11" rx="3" fill="#fff" stroke="#1d2b24" stroke-width="2"/>`,
+ candle:(x,by,h,f)=>`<rect x="${x}" y="${by-h}" width="12" height="${h}" fill="${f}" stroke="#1d2b24" stroke-width="1.5"/><ellipse cx="${x+6}" cy="${by-h-8}" rx="5" ry="8" fill="#f97316"/><ellipse cx="${x+6}" cy="${by-h-6}" rx="2.5" ry="4" fill="#fde047"/>`,
+ cane:(x,y,s)=>{const d=`M${x},${y+70*s} V${y+16*s} a${14*s},${14*s} 0 0 1 ${28*s},0`;return `<path d="${d}" fill="none" stroke="#d62828" stroke-width="${10*s}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${10*s}" stroke-dasharray="${6*s} ${7*s}"/>`},
+ fire:(cx,by)=>`<polygon points="${cx-30},${by} ${cx-18},${by-38} ${cx-6},${by-14} ${cx+4},${by-50} ${cx+14},${by-16} ${cx+24},${by-34} ${cx+32},${by}" fill="#f97316"/><polygon points="${cx-16},${by} ${cx-6},${by-20} ${cx+4},${by-30} ${cx+14},${by-14} ${cx+20},${by}" fill="#fde047"/><rect x="${cx-34}" y="${by-4}" width="68" height="8" rx="4" fill="#6b3e1f"/>`,
+ clock:(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#1d2b24" stroke-width="3"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r*.75}" stroke="#1d2b24" stroke-width="3"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r*.5}" stroke="#1d2b24" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="3" fill="#1d2b24"/>`,
+ flakes:(n,seed)=>{let o='',s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++)o+=`<circle cx="${P(r()*400)}" cy="${P(r()*220)}" r="${P(1.5+r()*2.5)}" fill="#fff"/>`;return o}
+};
+const NIGHT='#1e3a5f',DAY='#cfe8ff';
+const PD=[
+ {n:"🎄 The Christmas Tree",lv:"⭐ Easy",kw:["a tree","a star","balls","a present","on top of","under"],
+  svg:()=>D.sky(DAY)+D.sun(60,55,22)+D.ground(250)+D.tree(200,262,190)+D.star(200,72,20)+D.ball(168,190,9,'#d62828')+D.ball(222,155,9,'#d62828')+D.ball(232,215,9,'#d62828')+D.present(105,222,55,42,'#d62828')+D.present(252,236,40,30,'#2563eb'),
+  items:["A big green tree in the middle","A yellow star on top of the tree","Three red balls on the tree","A big red present under the tree, on the left","A small blue present on the right","A sun in the top-left corner"],
+  model:"In the middle, there is a big green Christmas tree. On top of the tree, there is a yellow star. There are three red balls on the tree. Under the tree, on the left, there is a big red present. On the right, there is a small blue present. In the top-left corner, there is a sun."},
+ {n:"⛄ The Snowman",lv:"⭐ Easy",kw:["a snowman","a hat","a scarf","a carrot nose","buttons","arms"],
+  svg:()=>D.sky(DAY)+D.sun(345,55,22)+D.ground(245)+D.tree(70,262,110)+D.snowman(210,268,1.25,'#d62828',true),
+  items:["A snowman in the middle","A black hat","A red scarf","An orange carrot nose","Three black buttons","Two stick arms","A small tree on the left","A sun in the top-right corner"],
+  model:"In the middle, there is a big snowman. It has a black hat, a red scarf and an orange carrot nose. It has three black buttons and two stick arms. On the left, there is a small tree. In the top-right corner, there is a sun."},
+ {n:"🏠 Santa's House",lv:"⭐⭐ Medium",kw:["a house","a roof","a chimney","smoke","a door","windows","the moon","stars"],
+  svg:()=>D.sky(NIGHT)+D.moon(60,55,26,NIGHT)+D.star(150,40,9)+D.star(250,30,9)+D.star(330,60,9)+D.star(110,95,9)+D.ground(255)+D.house(120,262,160,105,'#d62828',true)+D.snowman(345,268,.6,'#2563eb',true),
+  items:["A house in the middle","A red triangle roof","A chimney with smoke","A brown door in the middle with a green wreath","Two yellow windows","A moon in the top-left corner","Four stars in the sky","A small snowman on the right"],
+  model:"In the middle, there is a house with a red roof. There is a chimney on the roof, on the right, with grey smoke. The door is in the middle. It's brown and it has a green wreath. There are two yellow windows, one on the left and one on the right. In the top-left corner, there is a moon, and there are four stars in the sky. On the right, there is a small snowman with a blue scarf."},
+ {n:"🎁 The Presents",lv:"⭐⭐ Medium",kw:["presents","big / small","tall","a ribbon","a bow","a candy cane","on top of","next to"],
+  svg:()=>`<rect width="400" height="300" fill="#fff3e0"/><rect y="255" width="400" height="45" fill="#c08a5b"/>`+D.cane(40,180,1)+D.present(90,170,120,88,'#1f8a4c')+D.present(120,118,60,48,'#d62828')+D.present(228,138,72,120,'#7c3aed')+D.present(318,212,55,46,'#fde047','#d62828'),
+  items:["A big green present on the left","A small red present on top of the green present","A tall purple present next to the green one","A small yellow present on the right","Yellow ribbons and bows","A red and white candy cane on the left"],
+  model:"On the left, there is a big green present. On top of the green present, there is a small red present. Next to the green present, there is a tall purple present. On the right, there is a small yellow present with a red ribbon. The other presents have yellow ribbons and bows. On the left, there is a red and white candy cane."},
+ {n:"🔥 The Fireplace",lv:"⭐⭐⭐ Hard",kw:["a fireplace","a fire","candles","stockings","a clock","a table","cookies","a glass of milk"],
+  svg:()=>`<rect width="400" height="300" fill="#f6e7d0"/><rect y="262" width="400" height="38" fill="#b07d50"/>`+D.clock(170,32,20)+`<rect x="80" y="118" width="180" height="146" fill="#b4533a" stroke="#1d2b24" stroke-width="2"/><rect x="70" y="106" width="200" height="16" fill="#6b3e1f"/><rect x="118" y="160" width="104" height="104" fill="#2b1a12"/>`+D.fire(170,258)+D.candle(98,106,26,'#fff')+D.candle(164,106,30,'#fff')+D.candle(230,106,26,'#fff')+D.stocking(95,130,'#d62828')+D.stocking(220,130,'#1f8a4c')+`<rect x="300" y="200" width="80" height="10" fill="#8b5a2b"/><rect x="308" y="210" width="8" height="54" fill="#8b5a2b"/><rect x="364" y="210" width="8" height="54" fill="#8b5a2b"/><ellipse cx="325" cy="196" rx="22" ry="6" fill="#fff" stroke="#94a3b8"/><circle cx="316" cy="190" r="7" fill="#b7793f"/><circle cx="330" cy="190" r="7" fill="#b7793f"/><circle cx="323" cy="183" r="7" fill="#b7793f"/><rect x="354" y="168" width="16" height="32" fill="#fff" stroke="#1d2b24" stroke-width="2"/>`,
+  items:["A fireplace in the middle with a fire","Three white candles on top of the fireplace","A red stocking on the left","A green stocking on the right","A clock above the fireplace (12 o'clock)","A small table on the right","Three cookies on a plate","A glass of milk next to the cookies"],
+  model:"In the middle, there is a big fireplace with a fire. On top of the fireplace, there are three white candles. The candle in the middle is taller. There are two stockings: a red one on the left and a green one on the right. Above the fireplace, there is a clock. It's twelve o'clock. On the right, there is a small table with three cookies on a plate and a glass of milk."},
+ {n:"🌙 Winter Night",lv:"⭐⭐⭐ Hard",kw:["trees","a house","a snowman","the moon","stars","snow","between"],
+  svg:()=>D.sky(NIGHT)+D.flakes(40,7)+D.moon(335,58,30,NIGHT,true)+D.star(60,40,9)+D.star(140,70,9)+D.star(210,30,9)+D.star(260,85,9)+D.star(100,120,9)+D.ground(250)+D.tree(55,262,150)+D.tree(120,262,95)+D.snowman(200,266,.8,'#d62828',false)+D.house(275,262,95,70,'#2563eb',false),
+  items:["Two trees on the left (one big, one small)","A snowman in the middle, with NO hat","A small house on the right with a blue roof","A chimney with smoke","A big round moon in the top-right corner","Five stars in the sky","Snow falling"],
+  model:"On the left, there are two trees: a big one and a small one. In the middle, there is a snowman with a red scarf. It doesn't have a hat! On the right, there is a small house with a blue roof and a chimney with smoke. In the top-right corner, there is a big round moon. There are five stars in the sky, and it's snowing."}
+];
+let pdI=0,pdT=makeTimer($('#pdTimer'),$('#pdGo'),180),pdChk={};
+function renderPD(){const s=PD[pdI];
+  $('#pdPick').innerHTML=PD.map((x,i)=>`<button data-pd="${i}" class="${i===pdI?'on':''}">${x.n} <small>${x.lv}</small></button>`).join('');
+  $('#pdSvg').innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${esc(s.n)}">${s.svg()}</svg>`;
+  $('#pdCover').style.display='flex';$('#pdShowB').textContent='👀 Show picture';
+  $('#pdKw').innerHTML=s.kw.map(k=>`<span>${k}</span>`).join('');
+  $('#pdCmpBox').classList.remove('on');pdChk={};pdT.reset();renderPDRows()}
+function renderPDRows(){const s=PD[pdI];const c=[0,0];
+  $('#pdRows').innerHTML=s.items.map((it,i)=>`<tr><td>${it}</td>${[0,1].map(a=>{const on=pdChk[a+'-'+i];if(on)c[a]++;return `<td><button class="tick${on?' on':''}" data-pk="${a}-${i}" aria-label="Artist ${a+1}: ${esc(it)}">${on?'✓':''}</button></td>`}).join('')}</tr>`).join('')+`<tr class="tot"><td>Total</td><td>${c[0]} / ${s.items.length}</td><td>${c[1]} / ${s.items.length}</td></tr>`;
+  $('#pdModel').innerHTML=`💬 <b>Model description:</b> ${s.model}`;
+  $('#pdWin').innerHTML=(c[0]||c[1])?`<div class="fb ok">${c[0]===c[1]?"🤝 It's a tie!":`🏆 ${c[0]>c[1]?'Artist 1':'Artist 2'} wins this round!`}</div>`:''}
+$('#pdPick').addEventListener('click',e=>{const b=e.target.closest('[data-pd]');if(!b)return;pdI=+b.dataset.pd;renderPD()});
+$('#pdShowB').onclick=()=>{const c=$('#pdCover');const hid=c.style.display!=='none';c.style.display=hid?'none':'flex';$('#pdShowB').textContent=hid?'🙈 Hide picture':'👀 Show picture'};
+$('#pdCmp').onclick=()=>{$('#pdCover').style.display='none';$('#pdShowB').textContent='🙈 Hide picture';$('#pdCmpBox').classList.add('on');renderAwards();$('#pdCmpBox').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#pdRows').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;pdChk[b.dataset.pk]=!pdChk[b.dataset.pk];renderPDRows()});
+renderPD();
+
+/* ===== GOODBYE ===== */
+const AW=[["🎤","Super Speaker"],["📚","Vocabulary Star"],["🤝","Best Team Player"],["🎨","Creative Artist"],["😄","Always Smiling"],["🦸","Grammar Hero"],["🦁","Brave Learner"],["👂","Great Listener"],["🎭","Funny Actor"],["🚀","Most Improved"],["⏰","Always On Time"],["💡","Great Ideas"]];
+$('#awards').innerHTML=AW.map(a=>`<div class="acard"><div class="ae">${a[0]}</div><div class="at">${a[1]}</div><input placeholder="Student's name" aria-label="${a[1]}"></div>`).join('');
+$('#win').onclick=()=>{const max=Math.max(...teams.map(t=>t.s));const w=teams.filter(t=>t.s===max).map(t=>esc(t.n)).join(' & ');$('#winBox').innerHTML=`<div class="stage" style="min-height:0;margin-bottom:22px"><div style="font-size:70px">🏆</div><div class="answer">${w}</div><div class="sub" style="font-size:22px">${max} points! Congratulations! 🎉</div></div>`;confetti()};
+
+renderMovie();
+renderScore();
+}
+</script>
+</body>
+</html>
